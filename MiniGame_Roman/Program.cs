@@ -10,10 +10,10 @@ namespace MiniGame_Roman
     internal class Program
     {
         static bool gameOver = false;
-        static int x = 0;
-        static int y = 0;
-        static bool[,] visited = new bool[21, 16];
-        static bool[,] pickUp = new bool[21, 16];
+        static int x = 2;
+        static int y = 2;
+        static bool[,] visited = new bool[100, 100];
+        static bool[,] pickUp = new bool[100, 100];
         static Random rand = new Random();
         static int score = 0;
 
@@ -21,23 +21,25 @@ namespace MiniGame_Roman
         static void Main(string[] args)
         {
             Console.SetCursorPosition(0, 0);
+            Console.WriteLine();
+            Console.WriteLine();
             Console.BackgroundColor = ConsoleColor.DarkGray;
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
-            Console.WriteLine("                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
+            Console.WriteLine("//                     ");
 
             
 
@@ -45,10 +47,12 @@ namespace MiniGame_Roman
             SpawnCollectible();
             SpawnCollectible();
 
+            score = 0;
+
 
             while (!gameOver)
             {
-                Console.SetCursorPosition(0, 17);
+                Console.SetCursorPosition(0, 19);
                 Console.WriteLine($"Score: {score}");
 
 
@@ -56,17 +60,14 @@ namespace MiniGame_Roman
                 PlayerUpdate();
                 if (gameOver)
                 {
-                    Console.Clear();
-                    Console.WriteLine("You lose!");
-                    Console.ReadKey(true);
-                    break;
+                    Environment.Exit(0);
                 }
                 else if (visited[x, y])
                 {
                     Console.Clear();
                     Console.WriteLine("You lose!");
                     Console.ReadKey(true);
-                    break;
+                    Environment.Exit(0);
                 }
                 if (pickUp[x, y])
                 {
@@ -82,9 +83,11 @@ namespace MiniGame_Roman
             Console.BackgroundColor = ConsoleColor.Black;
             Console.SetCursorPosition(x, y);
             Console.Write("0");
-            if (y > 14 || y < 0 || x > 19 || x < 0)
+            if (y > 17 || y < 2 || x > 22 || x < 2)
             {
                 gameOver = true;
+                Console.Clear();
+                Console.WriteLine("You lose!");
             }
         }
 
@@ -142,8 +145,8 @@ namespace MiniGame_Roman
         static void SpawnCollectible()
         {
             
-            int collectibleX = rand.Next(0, 19);
-            int collectibleY = rand.Next(0, 14);
+            int collectibleX = rand.Next(2, 19);
+            int collectibleY = rand.Next(2, 14);
 
             Console.BackgroundColor = ConsoleColor.Red;
             Console.SetCursorPosition(collectibleX, collectibleY);
