@@ -65,7 +65,7 @@ namespace MiniGame_Roman
                 else if (visited[x, y])
                 {
                     Console.Clear();
-                    Console.WriteLine("You lose!");
+                    Console.WriteLine($"You lose! Your score is {score}");
                     Console.ReadKey(true);
                     Environment.Exit(0);
                 }
@@ -87,7 +87,7 @@ namespace MiniGame_Roman
             {
                 gameOver = true;
                 Console.Clear();
-                Console.WriteLine("You lose!");
+                Console.WriteLine($"You lose! Your score is {score}");
             }
         }
 
@@ -145,15 +145,40 @@ namespace MiniGame_Roman
         static void SpawnCollectible()
         {
             
-            int collectibleX = rand.Next(2, 19);
-            int collectibleY = rand.Next(2, 14);
+            int collectibleX = rand.Next(3, 19);
+            int collectibleY = rand.Next(3, 14);
 
             Console.BackgroundColor = ConsoleColor.Red;
             Console.SetCursorPosition(collectibleX, collectibleY);
             Console.Write(" ");
+            Console.BackgroundColor = ConsoleColor.DarkGray;
+            Console.SetCursorPosition(collectibleX - 1, collectibleY);
+            Console.Write(" ");
+            Console.SetCursorPosition(collectibleX + 1, collectibleY);
+            Console.Write(" ");
+            Console.SetCursorPosition(collectibleX + 1, collectibleY - 1);
+            Console.Write(" ");
+            Console.SetCursorPosition(collectibleX + 1, collectibleY + 1);
+            Console.Write(" ");
+            Console.SetCursorPosition(collectibleX, collectibleY + 1);
+            Console.Write(" ");
+            Console.SetCursorPosition(collectibleX, collectibleY - 1);
+            Console.Write(" ");
+            Console.SetCursorPosition(collectibleX - 1, collectibleY + 1);
+            Console.Write(" ");
+            Console.SetCursorPosition(collectibleX - 1, collectibleY - 1);
+            Console.Write(" ");
             Console.BackgroundColor = ConsoleColor.Black;
 
             visited[collectibleX, collectibleY] = false;
+            visited[collectibleX - 1, collectibleY] = false;
+            visited[collectibleX + 1, collectibleY] = false;
+            visited[collectibleX + 1, collectibleY - 1] = false;
+            visited[collectibleX + 1, collectibleY + 1] = false;
+            visited[collectibleX, collectibleY - 1] = false;
+            visited[collectibleX, collectibleY + 1] = false;
+            visited[collectibleX - 1, collectibleY - 1] = false;
+            visited[collectibleX - 1, collectibleY + 1] = false;
             pickUp[collectibleX, collectibleY] = true;
 
             score++;
